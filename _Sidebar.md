@@ -3,6 +3,15 @@
 - [Home](Home)
 - [Proof status](Proof-status)
 
+### Topic guides
+
+- [Linear and affine](Linear-and-affine)
+- [Region calculus](Region-calculus)
+- [Two-phase compiler](Two-phase-compiler)
+- [What can go wrong](What-can-go-wrong)
+- [Comparison to other languages](Comparison-to-other-languages)
+- [Glossary](Glossary)
+
 ### In the repository
 
 - [README](https://github.com/hyperpolymath/ephapax/blob/main/README.adoc)
