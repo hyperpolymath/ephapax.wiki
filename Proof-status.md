@@ -201,11 +201,11 @@ region-linear calculus.
 
 | Theorem | Where | Status |
 |---|---|---|
-| `noEscapeTheorem` | `Ephapax/Formal/NoEscape.idr` | ✅ Complete, zero unsafe |
-| `regionSafetyTheorem` | `Ephapax/Formal/RegionSafety.idr` | ✅ Complete, zero unsafe |
-| `noGCTheorem` | `Ephapax/Formal/NoGC.idr` | ✅ Complete, zero unsafe |
-| `orthogonalityLemma` | `Ephapax/Formal/Orthogonality.idr` | ✅ Complete, zero unsafe |
-| `splitLinearCoverage` | `Ephapax/Formal/Qualifier.idr` | ✅ Complete (PR [#85](https://github.com/hyperpolymath/ephapax/pull/85), 2026-05-19) — generalises `nonDiminishment` from head-position to all linear bindings |
+| `noEscapeTheorem` | `Ephapax/Formal/RegionLinear.idr:129` | ✅ Complete, zero unsafe |
+| `regionSafetyExtract` | `Ephapax/Formal/RegionLinear.idr:139` | ✅ Complete, zero unsafe |
+| `noGCExtract` | `Ephapax/Formal/RegionLinear.idr:151` | ✅ Complete, zero unsafe |
+| `orthogonalityLemma` | `Ephapax/Formal/RegionLinear.idr:164` | ✅ Complete, zero unsafe |
+| `splitLinearCoverage` | `Ephapax/Formal/Qualifier.idr:213` | ✅ Complete (PR [#85](https://github.com/hyperpolymath/ephapax/pull/85), 2026-05-19) — generalises `nonDiminishment` from head-position to all linear bindings |
 
 All five with **zero `believe_me`, zero postulates**, under
 `%default total`.

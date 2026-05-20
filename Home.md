@@ -104,7 +104,7 @@ the entire frontend. Outcome of the 9-PR campaign #89–#100 merged
 2026-05-20.
 
 **Region-linearity theorems** (`src/formal/`):
-`noEscapeTheorem`, `regionSafetyTheorem`, `noGCTheorem`,
+`noEscapeTheorem`, `regionSafetyExtract`, `noGCExtract`,
 `orthogonalityLemma`, `splitLinearCoverage`. All complete with zero
 unsafe patterns.
 

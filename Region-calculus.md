@@ -11,7 +11,7 @@ metadata required. The discipline is due to Tofte and Talpin
 [`region_shrink_preserves_typing`][region-shrink] in
 [`formal/Semantics.v`][semantics]). The Idris2 side proves it can't
 leak ([`noEscapeTheorem`][no-escape],
-[`regionSafetyTheorem`][region-safety] in
+[`regionSafetyExtract`][region-safety] in
 [`src/formal/Ephapax/Formal/RegionLinear.idr`][region-linear]).
 
 If you want the language-user view of regions, read
@@ -178,15 +178,15 @@ of region-tagging makes escape *not expressible*, not just
 forbidden. The proof is two lines of case analysis; the
 construction proves itself.
 
-Companion theorems [`regionSafetyTheorem`][region-safety],
-[`noGCTheorem`][no-gc], [`orthogonalityLemma`][orth],
+Companion theorems [`regionSafetyExtract`][region-safety],
+[`noGCExtract`][no-gc], [`orthogonalityLemma`][orth],
 and [`splitLinearCoverage`][split-coverage] establish that:
 
 - A region block carries the proof that its result is region-free
-  (`regionSafetyTheorem`).
+  (`regionSafetyExtract`).
 - The pair `(region-free result, all linears consumed)` is
   packaged together at region exit, with no runtime tracing
-  (`noGCTheorem`).
+  (`noGCExtract`).
 - Changing a binding's qualifier (linear ↔ affine) doesn't change
   what can escape from a region (`orthogonalityLemma`).
 - Splitting a context's linear bindings across a binary operation
