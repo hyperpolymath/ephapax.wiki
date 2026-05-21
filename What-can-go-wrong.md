@@ -231,7 +231,7 @@ failure modes. It does *not* catch:
 
 What it *does* catch is the entire compile-time-detectable
 substructural-and-region-safety story, mechanically. The
-remaining open work on the Coq side (preservation, **22 open /
+remaining open work on the Coq side (preservation, **12 open /
 910 closed**, see [Proof status](Proof-status)) is about closing
 the soundness proof for those guarantees, not about adding new
 ones.

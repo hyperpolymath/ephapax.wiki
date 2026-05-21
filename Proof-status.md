@@ -1,7 +1,7 @@
 # Proof status
 
 This page is the canonical "what's proven / what's open" status for
-Ephapax's mechanical formalisation. Updated 2026-05-20.
+Ephapax's mechanical formalisation. Updated 2026-05-21.
 
 For per-case detail on the open work, see
 [formal/PRESERVATION-HANDOFF.md](https://github.com/hyperpolymath/ephapax/blob/main/formal/PRESERVATION-HANDOFF.md)
@@ -47,12 +47,12 @@ environment-leaking bug.
 
 | Theorem | Where | What's open |
 |---|---|---|
-| `preservation` | Semantics.v:3207 | **22 open goals** as of 2026-05-20 — see below. |
+| `preservation` | Semantics.v:3207 | **12 open goals** as of 2026-05-21 — see below. |
 
 ### The preservation reduction story
 
-The theorem `preservation` has had three substantial reduction passes
-in May 2026:
+The theorem `preservation` has had five substantial reduction passes
+across 2026-05-20 → 2026-05-21:
 
 #### Start: 910 open goals
 
@@ -105,43 +105,48 @@ Plus a targeted T_Loc inversion tactic for the `S_StringConcat`
 axiom case (sibling typing's T_Loc inversion derives `r = r0`,
 unblocking the result type). Closes 7 goals; 22 remain.
 
-#### 22 → 0 (open — multi-day work)
+#### Region-invariance lemma — infrastructure only (PR [#114](https://github.com/hyperpolymath/ephapax/pull/114))
 
-The remaining 22 goals need three pieces of metatheoretic
-infrastructure:
+Lands `step_R_eq_or_touches_region`: `forall step, R = R' ∨ touches_region e`.
+Qed-closed. No goals closed in `preservation` directly, but the lemma
+is the building block the per-case proofs use.
 
-1. **Region-invariance lemma** for non-region step constructors —
-   ~10 goals. Statement (roughly): for every step constructor that
-   isn't `S_Region_Enter` / `S_Region_Exit` / `S_Region_Step`, the
-   region environment is preserved (`R = R'`). Applied in
-   congruence cases to transfer sibling typing premises from `R`
-   to `R'`.
+#### 22 → 12 via per-case manual proofs (PR [#116](https://github.com/hyperpolymath/ephapax/pull/116))
 
-2. **Linearity-context preservation lemma** — ~8 goals. For
-   `S_X_Step1` / `S_X_Step2` congruence cases, the IH yields the
-   stepped subexpression typed at a new linearity context
-   `G_inner`; the sibling premise needs to be typed at `G_inner`
-   too. Requires a "step preserves linearity tracking on siblings"
-   lemma — substantial.
+10 β-reduction / value-step cases discharged manually using the new
+region-invariance lemma + existing `subst_preserves_typing` /
+`value_context_unchanged` / typing-inversion machinery:
 
-3. **`EBorrow` inversion for `S_StringLen_Step`** — ~2 goals. The
-   typing premise wraps `EBorrow e`, not `e` directly; needs an
-   extra inversion step before IH application.
+- `S_Let_Val`, `S_LetLin_Val` — β-reduction via substitution
+- `S_App_Fun` — inversion of `ELam` typing + value-context invariance
+- `S_If_True`, `S_If_False` — branch typing under `VBool` invariance
+- `S_Fst`, `S_Snd` — `EPair` inversion → child typing match
+- `S_Case_Inl`, `S_Case_Inr` — sum-inversion + body substitution
+- `S_Copy` — `T_Pair` on non-linear value
 
-4. **`S_Region_Step + T_Region_Active`** — ~2 goals. The documented
-   language-design blocker. Needs a region-env *weakening* lemma
-   for non-values:
-   ```
-   ∀ R e G G' T r, R; G |- e : T -| G' →
-                    ¬ In r R →
-                    is_value e = false →
-                    (r :: R); G |- e : T -| G'
-   ```
-   The "not a value" precondition is delicate — naive weakening is
-   unsound for `EBorrow` and friends. Probably 50–150 LOC by itself.
+Cumulative: **98.7% reduction across one day** (910 → 12).
 
-Per `formal/PRESERVATION-HANDOFF.md`, this is **1–2 days of tactic
-work** for items 1–3 plus a separate ~50–150 LOC lemma for item 4.
+#### Phase 1 scaffold — Lemma B stated (PR [#121](https://github.com/hyperpolymath/ephapax/pull/121))
+
+Adds the canonical statement of `step_output_context_eq` (Lemma B
+of the closure plan) with induction-on-step skeleton; per-case
+discharges deferred to a focused session via `Admitted` scaffold.
+
+#### 12 → 0 (canonical closure plan — see [ROADMAP](https://github.com/hyperpolymath/ephapax/blob/main/ROADMAP.adoc#preservation-closure-plan))
+
+The remaining 12 goals split as:
+
+- **11 congruence cases** blocked on Lemma B's per-case discharges
+  (`step_output_context_eq` — the IH-vs-sibling linearity-context
+  mismatch). Phase 2 of the closure plan.
+
+- **1 region case** (`S_Region_Step + T_Region_Active`) blocked on
+  the documented region-env weakening for non-values. Phase 3 of
+  the closure plan — needs a `safe_for_region_weakening` predicate
+  (~30 LOC) + weakening lemma (~80–150 LOC).
+
+Per ROADMAP, total remaining effort: **~3 sessions / ~10 hours
+wall-clock with fan-out**, ~3 days sequential.
 
 ---
 

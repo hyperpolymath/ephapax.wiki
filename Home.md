@@ -71,16 +71,23 @@ region r:
 | `subst_preserves_typing` | ✅ Qed |
 | `typing_ctx_transfer` | ✅ Qed |
 | `region_env_perm_typing`, `region_add_typing`, `region_shrink_preserves_typing` | ✅ Qed |
-| `preservation` | 🟡 **22 open / 910 closed** (in flight) |
+| `preservation` | 🟡 **12 open / 910 closed** (in flight) |
 
 The preservation reduction story is recent and load-bearing:
 
 - **910 → 29 goals** via the standard preservation pattern (PR #102)
-- **29 → 22 goals** via universal-IH revert (PR #106, in flight)
-- **22 → 0** needs region-invariance lemma + linearity-context
-  preservation lemma + the documented S_Region_Step language-design
-  item (region-env weakening for non-values). Multi-day proof
-  engineering. See [PRESERVATION-HANDOFF.md][hand].
+- **29 → 22 goals** via universal-IH revert (PR #106)
+- **Region-invariance lemma** `step_R_eq_or_touches_region` landed
+  (PR #114) — infrastructure for the per-case work
+- **22 → 12 goals** via 10 per-case manual closures (PR #116)
+  using the new lemma
+- **Phase 1 scaffold** of the closure plan landed (PR #121):
+  Lemma B `step_output_context_eq` stated; per-case discharges next
+- **12 → 0** is the canonical 5-phase plan in
+  [ROADMAP §"Preservation closure plan"][rmap]. ~3 sessions of
+  focused work. See [PRESERVATION-HANDOFF.md][hand].
+
+[rmap]: https://github.com/hyperpolymath/ephapax/blob/main/ROADMAP.adoc#preservation-closure-plan
 
 An earlier in-file comment claimed preservation was Qed-closed
 2026-04-27. That claim was unsubstantiated; `coqc` 8.18.0 rejects.

@@ -180,7 +180,7 @@ The unique combination, restated:
   small-step semantics + soundness work) and Idris 2
   (region-linearity structural theorems, plus a totality-checked
   frontend implementation). See [Proof status](Proof-status) for
-  the honest "910 closed, 22 open" picture on preservation.
+  the honest "910 closed, 12 open" picture on preservation.
 
 Other languages have subsets of this. The combination is
 distinct. Whether that combination is *worth* having — versus

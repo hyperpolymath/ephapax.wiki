@@ -187,7 +187,7 @@ The theorem "if `e` is well-typed and `e` steps to `e'`, then
 gives *type soundness* — well-typed programs do not get stuck
 on bad operations. Ephapax's preservation is in
 [`formal/Semantics.v`][semantics] at line 3207; as of
-2026-05-20 it is **22 open / 910 closed** via the two-pass
+2026-05-20 it is **12 open / 910 closed** via the two-pass
 reduction (PR #102 took it 910→29, PR #106 took it 29→22).
 See [Proof status](Proof-status).
 
