@@ -195,7 +195,7 @@ In priority order, for someone looking to contribute substantively:
 
 ## Licence
 
-[PMPL-1.0-or-later](https://github.com/hyperpolymath/palimpsest-license).
+[MPL-2.0](https://github.com/hyperpolymath/palimpsest-license).
 MPL-2.0 fallback available.
 
 ---
