@@ -1,7 +1,25 @@
 # Proof status
 
 This page is the canonical "what's proven / what's open" status for
-Ephapax's mechanical formalisation. Updated 2026-05-21.
+Ephapax's mechanical formalisation. Updated 2026-06-02.
+
+**Recent (2026-06-01 → 02):** Phase 3b Stage 1a [#252] landed (closed-value
+G-polymorphism for `tfuneff_lambda_free` — zero new axioms). Print
+Assumptions audit framework wired across L1 + L3 keystones [#270]
+(closes proof-debt P10/P32). Canonical-forms ported to the modality-
+polymorphic L1 judgment [#274] — `canonical_{unit,bool,i32,fun,prod,
+sum,string}_l1_m` all axiom-free, prerequisite for `progress_l1`
+(proof-debt P43). `step_pop_disjoint_from_type_l1` stated + EASY cases
+Qed-closed [#280] (P06; HARD cases blocked on §4.8 lambda-rigidity,
+issues #240 / #241 / #242). `OwnershipKind from_byte/to_byte`
+round-trip [#277] pins the typed-wasm ADR-0002 carrier handshake.
+`is_linear_ty` Rust↔Coq bridge truth table mechanically asserted [#273]
+(P28). Remaining: Phase 3b Stages 1b–4 (#240 ELam annotation L4
+track, #241 relaxed/CPS, #242 unconditional `preservation_l2`); Phase D
+slice 4 work; `region_liveness_at_split_l1_gen` requires Phase D
+reformulation (provably-false-as-stated in the residual
+`[binder = rv]` sub-case, counterexample documented at
+`Semantics_L1.v:1923-1926`).
 
 For per-case detail on the open work, see
 [formal/PRESERVATION-HANDOFF.md](https://github.com/hyperpolymath/ephapax/blob/main/formal/PRESERVATION-HANDOFF.md)
@@ -254,4 +272,4 @@ idris2 --build ephapax-formal.ipkg
 
 ---
 
-_Last updated: 2026-05-20 evening (after PR #106 filed)._
+_Last updated: 2026-06-02 (after PRs #270 / #273 / #274 / #277 / #280 landed)._
