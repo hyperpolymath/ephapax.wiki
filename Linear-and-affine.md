@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MPL-2.0
+Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+-->
 # Linear and affine — the dyadic discipline
 
 **What / why / where.** Ephapax has two ways to introduce a binding —
